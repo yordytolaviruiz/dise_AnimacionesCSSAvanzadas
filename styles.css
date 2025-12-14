@@ -1,0 +1,976 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', 'Rajdhani', 'Exo 2', sans-serif;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #0d0d1a 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section {
+    padding: 4rem 2rem;
+    position: relative;
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 3rem;
+    background: linear-gradient(90deg, #00ffff 0%, #9d00ff 50%, #ff00ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00ffff, #ff00ff, transparent);
+}
+
+/* ================================
+   HERO SECTION - Futurista
+   ================================ */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(157, 0, 255, 0.1) 0%, transparent 50%);
+    animation: pulseGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.hero-title {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, #00ffff, #ff00ff, #0066ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 50px rgba(0, 255, 255, 0.5);
+    animation: fadeInDown 1s ease, neonPulse 3s infinite alternate;
+    position: relative;
+    z-index: 1;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+@keyframes neonPulse {
+    0%, 100% {
+        text-shadow: 0 0 50px rgba(0, 255, 255, 0.5),
+                     0 0 60px rgba(0, 255, 255, 0.3),
+                     0 0 70px rgba(0, 255, 255, 0.1);
+    }
+    50% {
+        text-shadow: 0 0 60px rgba(0, 255, 255, 0.8),
+                     0 0 80px rgba(0, 255, 255, 0.5),
+                     0 0 100px rgba(0, 255, 255, 0.3);
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    animation: fadeInUp 1s ease 0.3s backwards;
+    background: linear-gradient(90deg, #9d00ff, #00ffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll Indicator - Futurista */
+.scroll-indicator {
+    margin-top: 4rem;
+    animation: fadeInUp 1s ease 0.6s backwards;
+    position: relative;
+    z-index: 1;
+}
+
+.scroll-indicator span {
+    color: #00ffff;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+    animation: textGlow 2s infinite alternate;
+}
+
+@keyframes textGlow {
+    0% { text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); }
+    100% { text-shadow: 0 0 20px rgba(0, 255, 255, 1); }
+}
+
+.arrow {
+    width: 30px;
+    height: 30px;
+    border-right: 3px solid #00ffff;
+    border-bottom: 3px solid #00ffff;
+    transform: rotate(45deg);
+    margin: 1rem auto;
+    animation: bounce 2s infinite, neonBorder 3s infinite alternate;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0) rotate(45deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(45deg);
+    }
+}
+
+@keyframes neonBorder {
+    0%, 100% {
+        border-color: #00ffff;
+        box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+    }
+    50% {
+        border-color: #ff00ff;
+        box-shadow: 0 0 25px rgba(255, 0, 255, 0.7);
+    }
+}
+
+/* ================================
+   LOADING ANIMATIONS - Futuristas
+   ================================ */
+.loaders {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 3rem;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Spinner Futurista */
+.spinner {
+    width: 80px;
+    height: 80px;
+    border: 4px solid transparent;
+    border-top-color: #00ffff;
+    border-right-color: #ff00ff;
+    border-bottom-color: #0066ff;
+    border-left-color: #9d00ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite, colorShift 4s linear infinite;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes colorShift {
+    0% {
+        border-top-color: #00ffff;
+        border-right-color: #ff00ff;
+        border-bottom-color: #0066ff;
+        border-left-color: #9d00ff;
+    }
+    25% {
+        border-top-color: #ff00ff;
+        border-right-color: #0066ff;
+        border-bottom-color: #9d00ff;
+        border-left-color: #00ffff;
+    }
+    50% {
+        border-top-color: #0066ff;
+        border-right-color: #9d00ff;
+        border-bottom-color: #00ffff;
+        border-left-color: #ff00ff;
+    }
+    75% {
+        border-top-color: #9d00ff;
+        border-right-color: #00ffff;
+        border-bottom-color: #ff00ff;
+        border-left-color: #0066ff;
+    }
+    100% {
+        border-top-color: #00ffff;
+        border-right-color: #ff00ff;
+        border-bottom-color: #0066ff;
+        border-left-color: #9d00ff;
+    }
+}
+
+/* Dots Futuristas */
+.dots {
+    display: flex;
+    gap: 1rem;
+}
+
+.dot {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #00ffff, #ff00ff);
+    border-radius: 50%;
+    animation: dotPulse 1.4s infinite both;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.2s;
+    background: linear-gradient(135deg, #ff00ff, #0066ff);
+}
+
+.dot:nth-child(3) {
+    animation-delay: 0.4s;
+    background: linear-gradient(135deg, #0066ff, #9d00ff);
+}
+
+@keyframes dotPulse {
+    0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.5;
+        box-shadow: 0 0 10px currentColor;
+    }
+    40% {
+        transform: scale(1.2);
+        opacity: 1;
+        box-shadow: 0 0 30px currentColor;
+    }
+}
+
+/* Pulse Ring Futurista */
+.pulse-ring {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(157, 0, 255, 0.8), transparent);
+    animation: pulseRing 2s infinite;
+    position: relative;
+}
+
+.pulse-ring::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    background: #00ffff;
+    border-radius: 50%;
+    box-shadow: 0 0 30px #00ffff;
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.5);
+        opacity: 1;
+        background: radial-gradient(circle, rgba(0, 255, 255, 0.8), transparent);
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+        background: radial-gradient(circle, rgba(255, 0, 255, 0.8), transparent);
+    }
+}
+
+/* ================================
+   CARDS HOVER EFFECTS - Futuristas
+   ================================ */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+.card {
+    height: 300px;
+    background: rgba(20, 20, 40, 0.8);
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover {
+    border-color: #00ffff;
+    box-shadow: 0 20px 50px rgba(0, 255, 255, 0.3),
+                inset 0 0 30px rgba(0, 255, 255, 0.1);
+    transform: translateY(-10px);
+}
+
+/* Flip Card Futurista */
+.card-flip {
+    perspective: 1000px;
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 2rem;
+}
+
+.card-front {
+    background: linear-gradient(135deg, rgba(20, 20, 40, 0.9), rgba(40, 40, 80, 0.9));
+    border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.card-front h3 {
+    color: #00ffff;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.card-front p {
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #9d00ff 0%, #0066ff 100%);
+    transform: rotateY(180deg);
+    border: 2px solid #ff00ff;
+}
+
+.card-back h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, #fff, #00ffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card-back p {
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+}
+
+.card-flip:hover .card-front {
+    transform: rotateY(-180deg);
+}
+
+.card-flip:hover .card-back {
+    transform: rotateY(0);
+}
+
+/* Slide Overlay Futurista */
+.card-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8);
+    transition: filter 0.3s;
+}
+
+.card-slide:hover img {
+    filter: brightness(1);
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+    padding: 2rem;
+    transform: translateY(100%);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    border-top: 2px solid rgba(0, 255, 255, 0.5);
+}
+
+.card-overlay h3 {
+    color: #00ffff;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+}
+
+.card-overlay p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+
+.card-slide:hover .card-overlay {
+    transform: translateY(0);
+}
+
+/* Zoom Effect Futurista */
+.card-zoom {
+    overflow: hidden;
+}
+
+.card-zoom img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                filter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: contrast(1.1) saturate(1.2);
+}
+
+.card-zoom:hover img {
+    transform: scale(1.3);
+    filter: contrast(1.3) saturate(1.5) brightness(1.2);
+}
+
+.card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+    backdrop-filter: blur(10px);
+    border-top: 2px solid rgba(255, 0, 255, 0.5);
+}
+
+.card-content h3 {
+    color: #ff00ff;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 15px rgba(255, 0, 255, 0.7);
+}
+
+.card-content p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+
+/* ================================
+   SCROLL ANIMATIONS - Futuristas
+   ================================ */
+.animate-on-scroll {
+    opacity: 0;
+    margin: 2rem 0;
+    padding: 3rem;
+    background: rgba(20, 20, 40, 0.7);
+    border-radius: 15px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.animate-on-scroll::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+    transition: left 0.6s;
+}
+
+.animate-on-scroll:hover::before {
+    left: 100%;
+}
+
+.animate-on-scroll h3 {
+    color: #00ffff;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.animate-on-scroll p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+}
+
+.fade-in.visible {
+    animation: fadeIn 1s ease forwards, neonBorderAnim 3s infinite alternate;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-in-left.visible {
+    animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100px) skewX(-10deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) skewX(0);
+        opacity: 1;
+    }
+}
+
+.slide-in-right.visible {
+    animation: slideInRight 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100px) skewX(10deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) skewX(0);
+        opacity: 1;
+    }
+}
+
+.zoom-in.visible {
+    animation: zoomIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.5) rotateY(-30deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotateY(0);
+        opacity: 1;
+    }
+}
+
+/* ================================
+   BUTTON ANIMATIONS - Futuristas
+   ================================ */
+.buttons-grid {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: transparent;
+    color: white;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50px;
+    padding: 2px;
+    background: linear-gradient(45deg, #00ffff, #ff00ff, #0066ff, #9d00ff);
+    mask:
+    
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.btn:hover::before {
+    opacity: 1;
+}
+
+.btn-ripple {
+    background: linear-gradient(135deg, #0066ff, #9d00ff);
+    box-shadow: 0 5px 25px rgba(0, 102, 255, 0.4);
+}
+
+.btn-ripple:hover {
+    animation: rippleEffect 0.6s ease-out;
+    box-shadow: 0 10px 40px rgba(0, 102, 255, 0.6),
+                0 0 60px rgba(157, 0, 255, 0.4);
+}
+
+@keyframes rippleEffect {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.btn-slide {
+    background: linear-gradient(135deg, #00ffff, #0099ff);
+    box-shadow: 0 5px 25px rgba(0, 255, 255, 0.4);
+}
+
+.btn-slide:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 255, 255, 0.6),
+                0 0 60px rgba(0, 153, 255, 0.4);
+}
+
+.btn-glow {
+    background: linear-gradient(135deg, #ff00ff, #cc00ff);
+    box-shadow: 0 5px 25px rgba(255, 0, 255, 0.4);
+}
+
+.btn-glow:hover {
+    animation: glowPulse 1.5s infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(255, 0, 255, 0.6),
+                    0 0 50px rgba(255, 0, 255, 0.4);
+    }
+    50% {
+        box-shadow: 0 15px 50px rgba(255, 0, 255, 0.8),
+                    0 0 80px rgba(255, 0, 255, 0.6);
+    }
+}
+
+.btn-bounce {
+    background: linear-gradient(135deg, #9d00ff, #6600cc);
+    box-shadow: 0 5px 25px rgba(157, 0, 255, 0.4);
+}
+
+.btn-bounce:hover {
+    animation: bounceBtn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes bounceBtn {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    25% {
+        transform: translateY(-15px);
+    }
+    50% {
+        transform: translateY(0);
+    }
+    75% {
+        transform: translateY(-7px);
+    }
+}
+
+/* ================================
+   TEXT ANIMATIONS - Futuristas
+   ================================ */
+.glitch {
+    font-size: 5rem;
+    font-weight: 800;
+    text-align: center;
+    position: relative;
+    color: transparent;
+    animation: glitchText 5s infinite;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin: 2rem 0;
+    background: linear-gradient(90deg, #00ffff, #ff00ff, #9d00ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #00ffff, #ff00ff, #9d00ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.glitch::before {
+    left: 2px;
+    animation: glitchAnim 3s infinite linear alternate-reverse;
+    filter: hue-rotate(90deg);
+}
+
+.glitch::after {
+    left: -2px;
+    animation: glitchAnim 2s infinite linear alternate-reverse;
+    filter: hue-rotate(180deg);
+}
+
+@keyframes glitchAnim {
+    0% {
+        clip-path: inset(40% 0 61% 0);
+        transform: translate(2px, -2px);
+    }
+    20% {
+        clip-path: inset(92% 0 1% 0);
+        transform: translate(-2px, 2px);
+    }
+    40% {
+        clip-path: inset(43% 0 1% 0);
+        transform: translate(1px, -1px);
+    }
+    60% {
+        clip-path: inset(25% 0 58% 0);
+        transform: translate(-1px, 1px);
+    }
+    80% {
+        clip-path: inset(54% 0 7% 0);
+        transform: translate(3px, -3px);
+    }
+    100% {
+        clip-path: inset(58% 0 43% 0);
+        transform: translate(-3px, 3px);
+    }
+}
+
+.gradient-text {
+    font-size: 4.5rem;
+    text-align: center;
+    background: linear-gradient(45deg, #00ffff, #ff00ff, #0066ff, #9d00ff, #00ffff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite, floatText 6s ease-in-out infinite;
+    font-weight: 700;
+    margin: 2rem 0;
+    position: relative;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes floatText {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.typing-text {
+    font-size: 3.5rem;
+    text-align: center;
+    overflow: hidden;
+    border-right: 4px solid #00ffff;
+    white-space: nowrap;
+    animation: typing 4s steps(40) 1s 1 normal both,
+               blink 0.7s infinite,
+               neonGlow 3s infinite alternate;
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 600;
+    margin: 2rem 0;
+    background: linear-gradient(90deg, #fff, #00ffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes neonGlow {
+    0%, 100% {
+        text-shadow: 0 0 20px rgba(0, 255, 255, 0.5),
+                     0 0 30px rgba(0, 255, 255, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 30px rgba(0, 255, 255, 0.8),
+                     0 0 50px rgba(0, 255, 255, 0.5),
+                     0 0 70px rgba(0, 255, 255, 0.3);
+    }
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .section h2 {
+        font-size: 2.2rem;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .glitch, .gradient-text {
+        font-size: 3rem;
+    }
+    
+    .typing-text {
+        font-size: 2.5rem;
+    }
+    
+    .buttons-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* Animaciones globales adicionales */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes spin3D {
+    from {
+        transform: rotateY(0);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+/* Efectos de partículas (simulados con CSS) */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #00ffff;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    animation: particleFloat 3s ease-out forwards;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
